@@ -5,10 +5,10 @@
 ## 使用方式
 
 - [学习网页源码 index.html](index.html)：克隆或下载仓库后，在浏览器打开即可学习。
-- [Day 001：AI 基础地图](lesson-001.md)：GitHub 内可直接阅读原始课程和题目。
-- [Day 001 互动测验源码](quiz-day-001.html)：在浏览器打开，提交后即时评分；练习记录仅保存在当前浏览器，不会提交到 GitHub，也不会自动回传 ChatGPT。
+- [Day 001：AI 基础地图](lessons/2026-12/day-001/lesson.md)：GitHub 内可直接阅读原始课程和题目。
+- [Day 001 互动测验源码](lessons/2026-12/day-001/quiz.html)：在浏览器打开，提交后即时评分；练习记录仅保存在当前浏览器，不会提交到 GitHub，也不会自动回传 ChatGPT。
 
-本仓库包含课程、路线图、题目、来源、网页源码及用户明确同意公开的个人答题记录。答题记录存放在 [LEARNING_RECORDS.md](LEARNING_RECORDS.md) 与 [learning-records.json](learning-records.json)，在公开仓库同步，任何人可以查看，包括历史提交。无真实账号凭据或内部项目源码。
+本仓库包含课程、路线图、题目、来源、网页源码及用户明确同意公开的个人答题记录。答题记录存放在 [学习记录总览](records/README.md) 与 [本月结构化记录](records/2026-12/learning-records.json)，在公开仓库同步，任何人可以查看，包括历史提交。无真实账号凭据或内部项目源码。
 
 # 16 周学习路线
 
@@ -66,8 +66,30 @@
 
 - [美国教育科学研究院学习指南](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)：间隔学习、测验与反馈。具体分数阈值和日课数量是本计划的初始设计，而非研究规定。
 
+
+## 目录结构与归档规范
+
+```text
+chatgpt-ai-learning/
+├── README.md                        # 学习路线、课程目录、使用说明
+├── index.html                       # 学习主页（浏览器打开）
+├── lessons/                         # 按学习日期月份、连续课次归档
+│   └── 2026-12/
+│       ├── README.md                # 月度课程目录
+│       └── day-001/
+│           ├── lesson.md            # 完整知识点、题目原文、来源
+│           └── quiz.html            # 独立互动选择题
+└── records/                         # 真实学习记录（已获学习者公开授权）
+    ├── README.md                    # 所有月份的记录索引、总体学习概况
+    └── 2026-12/
+        ├── learning-records.md      # 人工可读的真实作答与错题记录
+        └── learning-records.json    # 结构化原始成绩与作答记录
+```
+
+每日新增课次写入 `lessons/YYYY-MM/day-NNN/`，不覆盖以前的课次；跨月创建新月份文件夹，课次编号全局递增。答题记录按课程发布月份写入 `records/YYYY-MM/`，即使跨月重答也保留在原课次对应记录。每个真实提交的 ID 去重，首次作答及重答独立保存。根目录只保留 README 和网页入口。
+
 ## 已同步课程
 
 | 日期 | 课次 | 主题 | 内容 |
 |---|---|---|---|
-| 2026-12-28 | Day 001 | AI 基础地图 | [10 个知识点 + 10 道选择题](lesson-001.md) |
+| 2026-12-28 | Day 001 | AI 基础地图 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-001/lesson.md) |

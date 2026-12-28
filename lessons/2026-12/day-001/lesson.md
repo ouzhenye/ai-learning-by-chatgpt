@@ -106,4 +106,6 @@ A. 两种输出任务不同，类别可使用分类模型，说明可使用生�
 
 - [Google 机器学习数据集划分](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)
 
-[打开互动测验源码](quiz-day-001.html)（下载后使用浏览器打开）。
+[打开互动测验源码](quiz.html)（下载后使用浏览器打开）。
+
+[返回本月课程目录](../README.md) · [返回学习中心](../../../README.md)
