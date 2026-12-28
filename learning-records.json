@@ -1,0 +1,43 @@
+{
+  "source": "ChatGPT (OpenAI) · AI 学习中心互动测验",
+  "timezone": "Asia/Shanghai",
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "lessonId": "Day 001",
+      "date": "2026-12-28",
+      "title": "AI 基础地图",
+      "attempts": [
+        {
+          "attemptId": "Day 001-1-2026-12-28T07:09:04.523Z",
+          "type": "first",
+          "submittedAt": "2026-12-28T07:09:04.523Z",
+          "answers": [
+            "B",
+            "A",
+            "D",
+            "C",
+            "B",
+            "B",
+            "D",
+            "B",
+            "C",
+            "A"
+          ],
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "wrongQuestions": [
+            {
+              "questionId": "AI-Q0006",
+              "knowledgeId": "AI-K0008",
+              "selected": "B",
+              "correct": "A",
+              "explanation": "训练会基于数据与学习目标更新参数；普通模型请求主要执行推理。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
