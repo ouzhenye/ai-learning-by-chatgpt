@@ -70,7 +70,7 @@
 ## 目录结构与归档规范
 
 ```text
-chatgpt-ai-learning/
+ai-learning-by-chatgpt/
 ├── README.md                        # 学习路线、课程目录、使用说明
 ├── index.html                       # 学习主页（浏览器打开）
 ├── lessons/                         # 按学习日期月份、连续课次归档
