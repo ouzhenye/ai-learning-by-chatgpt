@@ -8,7 +8,7 @@
 - [Day 001：AI 基础地图](lesson-001.md)：GitHub 内可直接阅读原始课程和题目。
 - [Day 001 互动测验源码](quiz-day-001.html)：在浏览器打开，提交后即时评分；练习记录仅保存在当前浏览器，不会提交到 GitHub，也不会自动回传 ChatGPT。
 
-本仓库包含课程、路线图、题目、来源、网页源码及用户确认同步的私人答题记录。答题记录存放在 [LEARNING_RECORDS.md](LEARNING_RECORDS.md) 与 [learning-records.json](learning-records.json)，只在私有仓库保存。无真实账号凭据或内部项目源码。
+本仓库包含课程、路线图、题目、来源、网页源码及用户明确同意公开的个人答题记录。答题记录存放在 [LEARNING_RECORDS.md](LEARNING_RECORDS.md) 与 [learning-records.json](learning-records.json)，在公开仓库同步，任何人可以查看，包括历史提交。无真实账号凭据或内部项目源码。
 
 # 16 周学习路线
 
