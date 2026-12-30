@@ -43,6 +43,49 @@
       "lessonId": "Day 002",
       "date": "2026-12-29",
       "title": "四种学习范式：从数据到反馈",
+      "attempts": [
+        {
+          "attemptId": "Day 002-1-2026-12-29T02:55:59.246Z",
+          "type": "first",
+          "submittedAt": "2026-12-29T02:55:59.246Z",
+          "answers": [
+            "B",
+            "A",
+            "B",
+            "C",
+            "B",
+            "A",
+            "D",
+            "C",
+            "B",
+            "D"
+          ],
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8,
+          "wrongQuestions": [
+            {
+              "questionId": "AI-Q0013",
+              "knowledgeId": "AI-K0013",
+              "selected": "B",
+              "correct": "D",
+              "explanation": "目标是探索未标注样本的内在结构，而非预测已知类别。"
+            },
+            {
+              "questionId": "AI-Q0020",
+              "knowledgeId": "AI-K0008 / AI-K0009",
+              "selected": "D",
+              "correct": "A",
+              "explanation": "这是输入上下文变化下的推理，不能将其等同参数训练。复习 Day 001 的训练/推理错题。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "Day 003",
+      "date": "2026-12-30",
+      "title": "分类、回归、聚类与生成：从输出定义任务",
       "attempts": []
     }
   ]
