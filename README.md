@@ -5,7 +5,9 @@
 ## 使用方式
 
 - [学习网页源码 index.html](index.html)：克隆或下载仓库后，在浏览器打开即可学习。
-- [Day 002：四种学习范式](lessons/2026-12/day-002/lesson.md)：最新课程。
+- [Day 003：任务输出类型](lessons/2026-12/day-003/lesson.md)：最新课程。
+- [Day 003 互动测验源码](lessons/2026-12/day-003/quiz.html)：本地浏览器内练习。
+- [Day 002：四种学习范式](lessons/2026-12/day-002/lesson.md)：历史课程。
 - [Day 002 互动测验源码](lessons/2026-12/day-002/quiz.html)：本地浏览器内练习。
 - [Day 001：AI 基础地图](lessons/2026-12/day-001/lesson.md)：GitHub 内可直接阅读原始课程和题目。
 - [Day 001 互动测验源码](lessons/2026-12/day-001/quiz.html)：在浏览器打开，提交后即时评分；练习记录仅保存在当前浏览器，不会提交到 GitHub，也不会自动回传 ChatGPT。
@@ -96,3 +98,4 @@ ai-learning-by-chatgpt/
 |---|---|---|---|
 | 2026-12-28 | Day 001 | AI 基础地图 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-001/lesson.md) |
 | 2026-12-29 | Day 002 | 四种学习范式：从数据到反馈 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-002/lesson.md) |
+| 2026-12-30 | Day 003 | 分类、回归、聚类与生成：从输出定义任务 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-003/lesson.md) |
