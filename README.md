@@ -5,7 +5,9 @@
 ## 使用方式
 
 - [学习网页源码 index.html](index.html)：克隆或下载仓库后，在浏览器打开即可学习。
-- [Day 003：任务输出类型](lessons/2026-12/day-003/lesson.md)：最新课程。
+- [Day 004：数据集与标签质量](lessons/2026-12/day-004/lesson.md)：最新课程。
+- [Day 004 互动测验源码](lessons/2026-12/day-004/quiz.html)：本地浏览器内练习。
+- [Day 003：任务输出类型](lessons/2026-12/day-003/lesson.md)：历史课程。
 - [Day 003 互动测验源码](lessons/2026-12/day-003/quiz.html)：本地浏览器内练习。
 - [Day 002：四种学习范式](lessons/2026-12/day-002/lesson.md)：历史课程。
 - [Day 002 互动测验源码](lessons/2026-12/day-002/quiz.html)：本地浏览器内练习。
@@ -99,3 +101,4 @@ ai-learning-by-chatgpt/
 | 2026-12-28 | Day 001 | AI 基础地图 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-001/lesson.md) |
 | 2026-12-29 | Day 002 | 四种学习范式：从数据到反馈 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-002/lesson.md) |
 | 2026-12-30 | Day 003 | 分类、回归、聚类与生成：从输出定义任务 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-003/lesson.md) |
+| 2026-12-31 | Day 004 | 数据集、样本与标签质量：从证据到可靠训练 | [10 个知识点 + 10 道选择题](lessons/2026-12/day-004/lesson.md) |
