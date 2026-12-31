@@ -86,6 +86,49 @@
       "lessonId": "Day 003",
       "date": "2026-12-30",
       "title": "分类、回归、聚类与生成：从输出定义任务",
+      "attempts": [
+        {
+          "attemptId": "Day 003-1-2026-12-30T02:29:30.623Z",
+          "type": "first",
+          "submittedAt": "2026-12-30T02:29:30.623Z",
+          "answers": [
+            "B",
+            "A",
+            "D",
+            "B",
+            "B",
+            "B",
+            "D",
+            "C",
+            "A",
+            "D"
+          ],
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8,
+          "wrongQuestions": [
+            {
+              "questionId": "AI-Q0024",
+              "knowledgeId": "AI-K0025 / AI-K0026",
+              "selected": "B",
+              "correct": "C",
+              "explanation": "两个有数量意义的目标值属于多输出回归，分别有单位。"
+            },
+            {
+              "questionId": "AI-Q0025",
+              "knowledgeId": "AI-K0027",
+              "selected": "B",
+              "correct": "A",
+              "explanation": "簇编号任意；两次样本分组完全相同。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "Day 004",
+      "date": "2026-12-31",
+      "title": "数据集、样本与标签质量：从证据到可靠训练",
       "attempts": []
     }
   ]
