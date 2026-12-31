@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{color-scheme:light dark;--ink:#222;--muted:#626b77;--paper:#fff;--line:#d9dce1;--sub:#f4f6f9;--accent:#146957;--good:#146957;--bad:#b13a32}
+@media(prefers-color-scheme:dark){:root{--ink:#eaeaea;--muted:#bbc1c9;--paper:#222428;--line:#484b50;--sub:#30343a;--accent:#7ce0c1;--good:#7ce0c1;--bad:#ffada6}}
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,-apple-system,sans-serif;margin:0;color:var(--ink);background:transparent}#root{padding:14px 12px 18px;max-width:760px;margin:auto}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted)}h2{font-size:19px;margin:3px 0 10px;line-height:1.45}.meta{color:var(--muted);font-size:12px}.track{height:7px;border-radius:10px;overflow:hidden;background:var(--sub);margin:10px 0 14px}.fill{height:100%;background:var(--accent);border-radius:10px;transition:width .16s}.nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}.nav button{width:35px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.nav button.answered{border-color:var(--accent);color:var(--accent);font-weight:700}.nav button.current{border:2px solid var(--accent);background:var(--sub)}fieldset{border:0;padding:0;min-width:0;margin:0}legend{font-weight:700;font-size:17px;margin-bottom:12px;max-width:100%;overflow-wrap:anywhere}.option{cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;white-space:normal;overflow-wrap:anywhere}.option:has(input:checked){border:2px solid var(--accent);padding:11px;background:var(--sub)}input[type=radio]{accent-color:var(--accent);margin:4px 0 0;flex:none}.option strong{min-width:16px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.actions button{border:1px solid var(--line);padding:9px 13px;background:var(--paper);color:var(--ink);border-radius:8px;cursor:pointer;font:inherit}.actions button.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}.actions button:disabled{opacity:.42;cursor:not-allowed}.actions button:focus-visible,.nav button:focus-visible,summary:focus-visible,.option:focus-within{outline:2px solid var(--accent);outline-offset:2px}.score{font-size:32px;font-weight:750;line-height:1.25;margin:8px 0;color:var(--accent)}.review{border-top:1px solid var(--line);padding:11px 0}.review summary{cursor:pointer;font-weight:650}.good{color:var(--good)}.bad{color:var(--bad)}.review p{margin:5px 0;font-size:14px}.save{font-size:12px;color:var(--muted);margin:10px 0 0}.notice{background:var(--sub);border-radius:8px;padding:9px;color:var(--muted);font-size:13px;margin:8px 0}.review-list{margin-top:10px}.fallback{font-size:12px;word-break:break-word}.fallback[hidden]{display:none}
+@media(max-width:400px){#root{padding:8px 4px}.panel{padding:11px}.nav button{width:30px;height:32px}.option{padding:9px}.option:has(input:checked){padding:8px}.actions button{flex:auto}.eyebrow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="root"><div class="panel" id="widget"></div><p class="save" id="saveStatus" role="status" aria-live="polite"></p><p class="fallback" id="fallback" hidden></p></div>
+<script>
+// Standalone mirror: store practice only on this browser, never transmit it.
+(function(){const key="chatgpt-ai-learning:Day004:v1";let memory=null;const api={get widgetState(){try{return JSON.parse(localStorage.getItem(key)||"null")||memory}catch(_){return memory}},setWidgetState(value){memory=value;try{localStorage.setItem(key,JSON.stringify(value));}catch(_){throw new Error("Local browser storage unavailable")}}};window.openai=api;})();
+</script>
+<script>
+const QUIZ={"lessonId":"Day 004","date":"2026-12-31","title":"数据集、样本与标签质量：从证据到可靠训练","questions":[{"id":"AI-Q0031","type":"理解","kid":"AI-K0031","question":"一个模拟故障有 4 张截图、2 条日志和 1 段视频。若目标是统计实际故障事件数量，这些材料应如何计数？","options":["7 次故障","2 次故障","1 次故障，7 份证据","只能按截图数计数"],"correct":"C","explanation":"样本粒度决定计数单位；这些材料对应同一事件。"},{"id":"AI-Q0032","type":"理解","kid":"AI-K0032","question":"训练库只收集被上报给开发组的模拟故障。想用于所有测试故障，最应先检查什么？","options":["未上报故障是否被系统性遗漏","每张截图分辨率是否一致","是否把文件名改成英文","训练样本是否都由同一人保存"],"correct":"A","explanation":"抽样框仅包含已上报事件，可能系统性排除未上报事件。"},{"id":"AI-Q0033","type":"理解","kid":"AI-K0033","question":"模拟生产故障率 2%，训练时人工抽样至故障与正常各 50%。哪项判断严谨？","options":["生产故障率也变为 50%","训练数据中的故障一定都误标","生产系统自动变得不平衡","训练比例被人为调整，不能直接代替真实比例"],"correct":"D","explanation":"训练样本重采样改变的是训练分布，不是现实发生率。"},{"id":"AI-Q0034","type":"理解","kid":"AI-K0034 / AI-K0035","question":"两个标注者对同一模拟截图给出不同根因，但都缺少验证日志。最合理的下一步？","options":["按标注者姓名决定","保留分歧，用统一规则复核证据，暂不认定根因","将两个根因都当作确认正确","直接删掉所有截图"],"correct":"B","explanation":"分歧是数据质量信号，证据不足应保留未知并复核。"},{"id":"AI-Q0035","type":"理解","kid":"AI-K0036","question":"经模拟复现确认根因是配置项错误，但数据里的根因标签记录为慢 SQL。最直接的问题属于哪类？","options":["标签噪声","样本无任何输入","簇编号置换","训练集数量不足"],"correct":"A","explanation":"错误标签会给模型不正确的监督信号。"},{"id":"AI-Q0036","type":"理解","kid":"AI-K0037","question":"某工单尚未调查是否存在网络故障。数据表的 networkFault 字段为空，最合适的语义是什么？","options":["已确认有网络故障","已确认没有网络故障","未知，不能直接作为确认负例","故障发生概率恰好 50%"],"correct":"C","explanation":"未调查不是经证据排除，未知标签要和明确负例区分。"},{"id":"AI-Q0037","type":"应用","kid":"AI-K0038 / AI-K0039","question":"目标是评估未见过的新事件。训练集有事件 X 的日志及事件 Y 的截图；测试集有 X 的视频及事件 Z 的日志，文件都不相同。应怎样修正？","options":["保留现状，因为文件各不相同","把 X 的视频复制到训练和测试两处","只改变事件 X 的文件名","让 X 的全部材料进入同一集合，再检查事件 ID 交集"],"correct":"D","explanation":"文件不同不能保证事件独立；按事件分组避免同事件跨集合。"},{"id":"AI-Q0038","type":"应用","kid":"AI-K0040","question":"同一模型两次测评准确率不同，第二次使用经过标签复核的新版模拟测试集。要解释变化，最先查什么？","options":["仅检查模型名称是否改变","记录并比较测试集版本、样本、标签变更，再做可比评估","直接认定模型变聪明了","删掉旧数据以免干扰"],"correct":"B","explanation":"保持数据谱系，才可能区分数据变化与模型本身变化。"},{"id":"AI-Q0039","type":"辨析｜隔时复习","kid":"AI-K0025 / AI-K0026","question":"每条批处理记录要预测下一次 CPU 使用率（%）和队列清空用时（秒）两个实际数值。输出任务是什么？","options":["二分类","多标签分类","多输出回归","无监督聚类"],"correct":"C","explanation":"两个有数量含义的目标分别以 %、秒计量，是多输出回归，不是多个类别标签。"},{"id":"AI-Q0040","type":"辨析｜隔时复习","kid":"AI-K0027","question":"聚类甲把工单 R1、R4 分到簇 7，R2、R3 分到簇 9；聚类乙只交换 7 与 9，成员不变。两次结果在分组关系上如何？","options":["分组关系完全一致","所有样本都换了分组关系","需要根据编号较大判断哪个更准","乙变成监督学习"],"correct":"A","explanation":"簇编号可任意置换，成员集合没有变化。"}]};
+function makeQuizCore(data) {
+  const letters=["A","B","C","D"], n=data.questions.length;
+  const isAnswer=x=>letters.includes(x);
+  function empty(){return {schema:1,lessonId:data.lessonId,revision:0,mode:"answer",draft:Array(n).fill(null),attempts:[]}}
+  function complete(a){return Array.isArray(a)&&a.length===n&&a.every(isAnswer)}
+  function grade(a){
+    if(!complete(a))return null;
+    const wrongIds=data.questions.filter((q,i)=>a[i]!==q.correct).map(q=>q.id);
+    return {correctCount:n-wrongIds.length,total:n,wrongIds}
+  }
+  function normalize(raw){
+    const x=raw?.modelContent??raw;
+    if(!x||x.schema!==1||x.lessonId!==data.lessonId)return empty();
+    const s=empty();s.revision=Number.isFinite(x.revision)?x.revision:0;
+    s.draft=Array.from({length:n},(_,i)=>isAnswer(x.draft?.[i])?x.draft[i]:null);
+    s.attempts=(Array.isArray(x.attempts)?x.attempts:[]).filter(a=>a&&complete(a.answers)&&typeof a.submittedAt==="string"&&typeof a.attemptId==="string").slice(0,20).map(a=>({attemptId:a.attemptId,submittedAt:a.submittedAt,answers:a.answers.slice(),...grade(a.answers)}));
+    s.mode=x.mode==="review"&&s.attempts.length?"review":"answer";return s
+  }
+  function bump(s){return Math.max(Date.now(),s.revision+1)}
+  function choose(s,i,letter){
+    if(s.mode!=="answer"||!Number.isInteger(i)||i<0||i>=n||!isAnswer(letter))return s;
+    const draft=s.draft.slice();draft[i]=letter;return {...s,draft,revision:bump(s)}
+  }
+  function submit(s,stamp){
+    if(s.mode!=="answer"||s.attempts.length>=20||!complete(s.draft))return s;
+    const result={attemptId:data.lessonId+"-"+(s.attempts.length+1)+"-"+stamp,submittedAt:stamp,answers:s.draft.slice(),...grade(s.draft)};
+    return {...s,mode:"review",attempts:[...s.attempts,result],revision:bump(s)}
+  }
+  function retake(s){if(s.mode!=="review"||s.attempts.length>=20)return s;return {...s,mode:"answer",draft:Array(n).fill(null),revision:bump(s)}}
+  return {letters,n,empty,complete,grade,normalize,choose,submit,retake}
+}
+const C=makeQuizCore(QUIZ), host=()=>window.openai, root=document.getElementById("widget"), saveStatus=document.getElementById("saveStatus"), fallback=document.getElementById("fallback");
+let state=C.normalize(host()?.widgetState), idx=0, saveGeneration=0;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function add(parent,tag,text,cls){const n=el(tag,text,cls);parent.append(n);return n}
+function button(parent,label,fn,cls,disabled=false){const b=add(parent,"button",label,cls);b.type="button";b.disabled=disabled;b.addEventListener("click",fn);return b}
+function save(){
+  const g=++saveGeneration;
+  const api=host();
+  if(typeof api?.setWidgetState!=="function"){
+    saveStatus.textContent="浏览器保存不可用；本次成绩不会上传至 GitHub。";
+    showFallback();return;
+  }
+  saveStatus.textContent="正在同步作答记录…";
+  try{
+    const payload={modelContent:state};
+    Promise.resolve(api.setWidgetState(payload)).then(()=>{if(g===saveGeneration){saveStatus.textContent=state.mode==="review"?"已提交，成绩仅保存在此浏览器。":"已更新答题进度。";fallback.hidden=true}}).catch(()=>{if(g===saveGeneration){saveStatus.textContent="保存未确认，请保留备用答案。";showFallback()}});
+  }catch(_){saveStatus.textContent="保存未确认，请保留备用答案。";showFallback()}
+}
+function showFallback(){
+ const answers=state.mode==="review"?state.attempts.at(-1)?.answers:state.draft;
+ fallback.hidden=false;fallback.textContent=QUIZ.lessonId+"："+answers.map((a,i)=>(i+1)+(a??"?")).join(" ");
+}
+function update(next){if(next===state)return;state=next;render();save()}
+function render(){
+ root.replaceChildren();
+ const top=add(root,"div",undefined,"head");
+ add(top,"div",QUIZ.lessonId+" · "+QUIZ.date,"eyebrow");
+ add(top,"div",state.attempts.length?"已提交 "+state.attempts.length+" 次":"首次作答","meta");
+ add(root,"h2",QUIZ.title+"｜选择题");
+ if(state.mode==="review"&&state.attempts.length){renderReview();return}
+ const count=state.draft.filter(Boolean).length;
+ add(root,"div","已完成 "+count+" / "+C.n+" 题 · 第 "+(idx+1)+" 题","meta");
+ const track=add(root,"div",undefined,"track");const fill=add(track,"div",undefined,"fill");fill.style.width=100*count/C.n+"%";track.setAttribute("role","progressbar");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax",String(C.n));track.setAttribute("aria-valuenow",String(count));track.setAttribute("aria-label","完成题数");
+ const nav=add(root,"div",undefined,"nav");
+ QUIZ.questions.forEach((q,i)=>{const b=button(nav,String(i+1),()=>{idx=i;render()},(state.draft[i]?"answered ":"")+(idx===i?"current":""));b.setAttribute("aria-label","第"+(i+1)+"题"+(state.draft[i]?"已作答":"未作答"));if(idx===i)b.setAttribute("aria-current","step")});
+ const q=QUIZ.questions[idx];add(root,"div",q.type+" · "+q.id+" · "+q.kid,"meta");
+ const field=add(root,"fieldset");add(field,"legend",(idx+1)+". "+q.question);
+ q.options.forEach((op,i)=>{
+   const letter=C.letters[i], label=add(field,"label",undefined,"option");
+   const input=el("input");input.type="radio";input.name="question-"+idx;input.value=letter;input.checked=state.draft[idx]===letter;label.append(input);
+   add(label,"strong",letter+".");add(label,"span",op);
+   input.addEventListener("change",()=>{update(C.choose(state,idx,letter));requestAnimationFrame(()=>root.querySelector('input[value="'+letter+'"]')?.focus())})
+ });
+ const actions=add(root,"div",undefined,"actions");
+ button(actions,"上一题",()=>{idx--;render()},null,idx===0);
+ button(actions,"下一题",()=>{idx++;render()},null,idx===C.n-1);
+ if(count===C.n)button(actions,"提交并评分",()=>update(C.submit(state,new Date().toISOString())),"primary");
+ else button(actions,"前往未答题",()=>{idx=state.draft.findIndex(x=>!x);render()},"primary");
+ const note=count===C.n?"10 道题全部完成，确认选项后提交。":"可以随时切换题目；答满全部题目后即可提交评分。";
+ add(root,"p",note,"notice");
+}
+function renderReview(){
+ const last=state.attempts.at(-1),first=state.attempts[0], pct=Math.round(100*last.correctCount/last.total);
+ add(root,"div",last.correctCount+" / "+last.total+" · "+pct+"%","score");
+ add(root,"div","首次作答："+first.correctCount+"/"+first.total+"　｜　本次："+last.correctCount+"/"+last.total,"meta");
+ add(root,"p",last.wrongIds.length?"建议回顾 "+last.wrongIds.length+" 道错题，点击下方展开解析。":"全部答对！下一次学习将按你的实际进度安排。","notice");
+ const list=add(root,"div",undefined,"review-list");
+ QUIZ.questions.forEach((q,i)=>{
+   const good=last.answers[i]===q.correct,d=add(list,"details",undefined,"review");if(!good)d.open=true;
+   add(d,"summary",(good?"✓ ":"✗ ")+(i+1)+". "+q.question,good?"good":"bad");
+   add(d,"p","你的选择："+last.answers[i]+" · "+q.options[C.letters.indexOf(last.answers[i])]);
+   add(d,"p","正确答案："+q.correct+" · "+q.options[C.letters.indexOf(q.correct)]);
+   add(d,"p","解析："+q.explanation);
+   add(d,"div","知识点 "+q.kid+" · "+q.id,"meta");
+ });
+ const actions=add(root,"div",undefined,"actions");
+ button(actions,state.attempts.length>=20?"已达到本课重答上限":"重新练习（保留首次与历次成绩）",()=>{idx=0;update(C.retake(state))},null,state.attempts.length>=20)
+}
+window.addEventListener("openai:set_globals",e=>{
+ const raw=e.detail?.globals?.widgetState??e.detail?.widgetState??host()?.widgetState;
+ if(raw==null)return;
+ const next=C.normalize(raw);
+ if(next.revision>state.revision||state.revision===0&&next.lessonId===QUIZ.lessonId){state=next;idx=Math.min(idx,C.n-1);render();saveStatus.textContent=state.mode==="review"?"已载入保存的成绩。":"已载入保存的作答进度。"}
+});
+render();
+saveStatus.textContent=state.attempts.length||state.draft.some(Boolean)?"已载入作答记录。":"选择选项后保存进度；提交后查看评分和解析。";
+</script><footer style="text-align:center;padding:10px;color:var(--muted);font-size:12px">内容与测验由 ChatGPT（OpenAI）生成 · 本地练习，不同步个人作答</footer></body></html>
