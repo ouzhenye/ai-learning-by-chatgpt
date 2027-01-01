@@ -8,6 +8,7 @@
 
 | 月份 | 首次测验数 | 正确率 | 人工可读记录 | 结构化数据 |
 |---|---:|---:|---|---|
+| 2027-01 | 0 | — | [成绩与错题](2027-01/learning-records.md) | [JSON](2027-01/learning-records.json) |
 | 2026-12 | 3 | 83.3% | [成绩与错题](2026-12/learning-records.md) | [JSON](2026-12/learning-records.json) |
 
 [返回学习中心](../README.md)
