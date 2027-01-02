@@ -7,6 +7,34 @@
       "lessonId": "Day 005",
       "date": "2027-01-01",
       "title": "模型错误、可靠性与业务边界：知道何时不回答",
+      "attempts": [
+        {
+          "attemptId": "Day 005-1-2027-01-01T18:05:53.370Z",
+          "type": "first",
+          "submittedAt": "2027-01-01T18:05:53.370Z",
+          "answers": [
+            "B",
+            "D",
+            "A",
+            "C",
+            "B",
+            "D",
+            "A",
+            "C",
+            "D",
+            "B"
+          ],
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1,
+          "wrongQuestions": []
+        }
+      ]
+    },
+    {
+      "lessonId": "Day 006",
+      "date": "2027-01-02",
+      "title": "AI 应用系统的输入、模型、工具、输出与人工核验",
       "attempts": []
     }
   ]
