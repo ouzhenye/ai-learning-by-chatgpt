@@ -129,7 +129,29 @@
       "lessonId": "Day 004",
       "date": "2026-12-31",
       "title": "数据集、样本与标签质量：从证据到可靠训练",
-      "attempts": []
+      "attempts": [
+        {
+          "attemptId": "Day 004-1-2027-01-01T18:20:06.341Z",
+          "type": "first",
+          "submittedAt": "2027-01-01T18:20:06.341Z",
+          "answers": [
+            "C",
+            "A",
+            "D",
+            "B",
+            "A",
+            "C",
+            "D",
+            "B",
+            "C",
+            "A"
+          ],
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1,
+          "wrongQuestions": []
+        }
+      ]
     }
   ]
 }
